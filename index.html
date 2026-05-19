@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Claude IA – Rapport de Stage Comptabilité</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600&display=swap');
+
+  :root {
+    --bleu: #1a56db;
+    --bleu-clair: #e8f0fe;
+    --vert: #0d9f6e;
+    --vert-clair: #d1fae5;
+    --orange: #ff6b35;
+    --orange-clair: #fff0eb;
+    --jaune: #f6c90e;
+    --jaune-clair: #fffbeb;
+    --rouge: #e02424;
+    --rouge-clair: #fee2e2;
+    --gris: #f3f4f6;
+    --texte: #1f2937;
+    --texte-leger: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4ff;
+    color: var(--texte);
+    line-height: 1.7;
+  }
+
+  /* COUVERTURE */
+  .couverture {
+    background: linear-gradient(135deg, #1a56db 0%, #0d3a8a 60%, #0a2563 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 30px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .couverture::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .couverture::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -40px;
+    width: 250px; height: 250px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .badge-gratuit {
+    display: inline-block;
+    background: var(--jaune);
+    color: #1f2937;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .couverture h1 {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 15px;
+  }
+  .couverture h1 span {
+    color: var(--jaune);
+  }
+  .couverture .sous-titre {
+    font-size: 16px;
+    opacity: 0.85;
+    margin-bottom: 30px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .couverture .pour-qui {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* CONTENU */
+  .contenu {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+
+  /* SOMMAIRE */
+  .sommaire {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .sommaire h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--bleu);
+  }
+  .sommaire ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sommaire li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .sommaire .num {
+    background: var(--bleu-clair);
+    color: var(--bleu);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* SECTIONS */
+  .section {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    page-break-inside: avoid;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--gris);
+  }
+  .section-numero {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .num-bleu { background: var(--bleu); color: white; }
+  .num-vert { background: var(--vert); color: white; }
+  .num-orange { background: var(--orange); color: white; }
+  .num-jaune { background: var(--jaune); color: var(--texte); }
+
+  .section-titre {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--texte);
+  }
+  .section-sous-titre {
+    font-size: 13px;
+    color: var(--texte-leger);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ÉTAPES */
+  .etapes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .etape {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .etape-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .etape-bleu .etape-num { background: var(--bleu-clair); color: var(--bleu); }
+  .etape-vert .etape-num { background: var(--vert-clair); color: var(--vert); }
+  .etape-orange .etape-num { background: var(--orange-clair); color: var(--orange); }
+
+  .etape-contenu h4 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .etape-contenu p {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.65;
+  }
+
+  /* IMAGE SIMULÉE (écran navigateur) */
+  .ecran {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 18px 0;
+  }
+  .ecran-barre {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .ecran-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .d-rouge { background: #ef4444; }
+  .d-jaune { background: #f59e0b; }
+  .d-vert { background: #22c55e; }
+  .ecran-url {
+    flex: 1;
+    background: #334155;
+    border-radius: 6px;
+    padding: 4px 12px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-family: monospace;
+  }
+  .ecran-contenu {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    min-height: 80px;
+  }
+
+  /* ZONE DE TEXTE SIMULÉE */
+  .zone-texte {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #374151;
+    font-style: italic;
+    margin: 12px 0;
+  }
+  .zone-texte strong {
+    font-style: normal;
+    color: var(--bleu);
+  }
+
+  /* BOUTON SIMULÉ */
+  .btn-sim {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: default;
+    margin: 6px 4px 0 0;
+  }
+  .btn-bleu { background: var(--bleu); color: white; }
+  .btn-gris { background: #e5e7eb; color: #374151; }
+  .btn-orange { background: var(--orange); color: white; }
+  .btn-vert { background: var(--vert); color: white; }
+
+  /* ASTUCE / ATTENTION */
+  .astuce {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin: 16px 0;
+    align-items: flex-start;
+  }
+  .astuce-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .astuce-texte { font-size: 14px; line-height: 1.6; }
+  .astuce-texte strong { display: block; margin-bottom: 3px; font-size: 15px; }
+  .astuce-vert { background: var(--vert-clair); }
+  .astuce-vert .astuce-texte { color: #065f46; }
+  .astuce-jaune { background: var(--jaune-clair); border-left: 4px solid var(--jaune); }
+  .astuce-jaune .astuce-texte { color: #78350f; }
+  .astuce-bleu { background: var(--bleu-clair); }
+  .astuce-bleu .astuce-texte { color: #1e3a8a; }
+  .astuce-rouge { background: var(--rouge-clair); }
+  .astuce-rouge .astuce-texte { color: #7f1d1d; }
+
+  /* COMPARAISON CHATGPT VS CLAUDE */
+  .comparaison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .comp-carte {
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .comp-chatgpt { background: #f0fdf4; border: 2px solid #86efac; }
+  .comp-claude { background: var(--bleu-clair); border: 2px solid #93c5fd; }
+  .comp-titre {
+    font-weight: 900;
+    font-size: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .comp-liste { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .comp-liste li::before { content: "✓ "; font-weight: 800; }
+  .comp-chatgpt .comp-liste li::before { color: #16a34a; }
+  .comp-claude .comp-liste li::before { color: var(--bleu); }
+
+  /* EXEMPLE DE PROMPT */
+  .prompt-box {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .prompt-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .prompt-texte {
+    color: #e2e8f0;
+    font-style: italic;
+  }
+  .prompt-texte em {
+    color: var(--jaune);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* RÉSULTAT CLAUDE */
+  .reponse-box {
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1f2937;
+  }
+  .reponse-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--vert);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* RACCOURCIS CLAVIER */
+  .kbd {
+    display: inline-block;
+    background: #e5e7eb;
+    border: 1px solid #9ca3af;
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 1.5px 0 #9ca3af;
+  }
+
+  /* TABLEAU DE PROMPTS */
+  .tableau-prompts {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .tableau-prompts th {
+    background: var(--bleu);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 800;
+  }
+  .tableau-prompts th:first-child { border-radius: 8px 0 0 0; }
+  .tableau-prompts th:last-child { border-radius: 0 8px 0 0; }
+  .tableau-prompts td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+  }
+  .tableau-prompts tr:nth-child(even) td { background: #f9fafb; }
+  .tableau-prompts tr:last-child td { border-bottom: none; }
+
+  /* CHECKLIST FINALE */
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .check-box {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    border: 2px solid #d1d5db;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--texte-leger);
+    font-size: 13px;
+  }
+
+  /* DIVISEUR */
+  .diviseur {
+    border: none;
+    border-top: 2px dashed #e5e7eb;
+    margin: 24px 0;
+  }
+
+  /* FLECHE GRANDE */
+  .fleche-grande {
+    text-align: center;
+    font-size: 28px;
+    color: var(--texte-leger);
+    margin: -10px 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tag-bleu { background: var(--bleu-clair); color: var(--bleu); }
+  .tag-vert { background: var(--vert-clair); color: var(--vert); }
+
+  @media print {
+    body { background: white; }
+    .section { box-shadow: none; border: 1px solid #e5e7eb; }
+    .couverture { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .couverture h1 { font-size: 26px; }
+    .comparaison { grid-template-columns: 1fr; }
+    .section { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COUVERTURE -->
+<div class="couverture">
+  <div class="badge-gratuit">📚 GUIDE COMPLET · VERSION GRATUITE</div>
+  <h1>Comment utiliser <span>Claude IA</span><br>pour rédiger ton rapport de stage</h1>
+  <p class="sous-titre">Un guide simple, étape par étape, pour les stagiaires en comptabilité — même sans expérience informatique avancée</p>
+  <div class="pour-qui">👤 Pour toi qui connais déjà un peu ChatGPT</div>
+</div>
+
+<!-- CONTENU -->
+<div class="contenu">
+
+  <!-- SOMMAIRE -->
+  <div class="sommaire">
+    <h2>📋 Ce que tu vas apprendre dans ce guide</h2>
+    <ol>
+      <li><span class="num">1</span> Comprendre ce qu'est Claude IA (vs ChatGPT)</li>
+      <li><span class="num">2</span> Créer ton compte Claude IA gratuitement</li>
+      <li><span class="num">3</span> Se connecter et naviguer dans l'interface</li>
+      <li><span class="num">4</span> Rédiger les bonnes questions pour ton rapport de stage</li>
+      <li><span class="num">5</span> Copier le texte généré dans ton fichier Word</li>
+      <li><span class="num">6</span> Exemples de questions prêtes à utiliser</li>
+      <li><span class="num">7</span> 🌟 La méthode PRO : donner ton canevas et tes documents à Claude</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 : DIFFÉRENCE CHATGPT / CLAUDE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-numero num-bleu">1</div>
+      <div>
+        <div class="section-titre">Claude IA vs ChatGPT : quelle différence ?</div>
+        <div class="section-sous-titre">Tu connais déjà ChatGPT ? Claude c'est pareil, mais avec des avantages</div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-bleu">
+      <div class="astuce-icon">💡</div>
+      <div class="astuce-texte">
+        <strong>En résumé simple :</strong>
+        ChatGPT et Claude IA sont deux assistants intelligents différents. Les deux peuvent t'aider à rédiger du texte. Claude est souvent apprécié pour rédiger des textes plus longs, plus structurés et plus naturels — parfait pour un rapport de stage !
+      </div>
+    </div>
+
+    <div class="comparaison">
+      <div class="comp-carte comp-chatgpt">
+        <div class="comp-titre">🤖 ChatGPT</div>
+        <ul class="comp-liste">
+          <li>Créé par OpenAI</li>
+          <li>Tu connais déjà son interface</li>
+          <li>Très populaire et efficace</li>
+          <li>Version gratuite disponible</li>
+        </ul>
+      </div>
+      <div class="comp-carte comp-claude">
+        <div class="comp-titre">✨ Claude IA</div>
+        <ul class="comp-liste">
+          <li>Créé par Anthropic</li>
+          <li>Interface très simple à utiliser</li>
+          <li>Excellent pour les longs textes</li>
+          <li>Version gratuite disponible</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="astuce astuce-vert">
+      <div class="astuce-icon">✅</div>
+      <div class="astuce-texte">
+        <strong>Bonne nouvelle !</strong>
+        Si tu as déjà utilisé ChatGPT, utiliser Claude sera encore plus facile. L'idée est la même : tu écris une question ou une demande, et l'IA te répond avec du texte.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 : CRÉER UN COMPTE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-numero num-bleu">2</div>
+      <div>
+        <div class="section-titre">Créer ton compte Claude IA (gratuit)</div>
+        <div class="section-sous-titre">5 minutes suffisent — tu n'as besoin que d'une adresse e-mail</div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-jaune">
+      <div class="astuce-icon">⚠️</div>
+      <div class="astuce-texte">
+        <strong>Avant de commencer :</strong>
+        Assure-toi d'avoir ton adresse e-mail sous la main et d'être connecté à Internet. Si tu ne te souviens pas de ton mot de passe e-mail, demande de l'aide à quelqu'un avant de commencer.
+      </div>
+    </div>
+
+    <div class="etapes">
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">1</div>
+        <div class="etape-contenu">
+          <h4>🌐 Ouvre ton navigateur internet</h4>
+          <p>Clique sur l'icône de ton navigateur (Google Chrome, Firefox ou Edge). C'est le programme que tu utilises pour aller sur Internet. Tu le trouves généralement sur ton bureau ou dans ta barre de tâches en bas de l'écran.</p>
+        </div>
+      </div>
+
+      <div class="ecran">
+        <div class="ecran-barre">
+          <div class="ecran-dot d-rouge"></div>
+          <div class="ecran-dot d-jaune"></div>
+          <div class="ecran-dot d-vert"></div>
+          <div class="ecran-url">claude.ai</div>
+        </div>
+        <div class="ecran-contenu" style="text-align:center; padding:24px;">
+          <div style="font-size:28px; margin-bottom:8px;">✨</div>
+          <div style="font-weight:900; font-size:18px; color:#1a56db; margin-bottom:6px;">Claude</div>
+          <div style="font-size:13px; color:#6b7280; margin-bottom:16px;">Assistant IA par Anthropic</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <span class="btn-sim btn-bleu">Se connecter</span>
+            <span class="btn-sim btn-gris">Créer un compte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">2</div>
+        <div class="etape-contenu">
+          <h4>🔗 Va sur le site de Claude</h4>
+          <p>Dans la barre en haut du navigateur (là où tu tapes les adresses de sites), clique dedans et tape exactement : <strong>claude.ai</strong> puis appuie sur la touche <span class="kbd">Entrée</span> de ton clavier.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">3</div>
+        <div class="etape-contenu">
+          <h4>📝 Clique sur "Créer un compte" ou "Sign up"</h4>
+          <p>Tu verras un bouton pour créer un compte. Clique dessus. Si le site est en anglais, cherche le bouton <strong>"Sign up"</strong> — c'est la même chose que "Créer un compte".</p>
+        </div>
+      </div>
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">4</div>
+        <div class="etape-contenu">
+          <h4>📧 Entre ton adresse e-mail</h4>
+          <p>Une page s'affiche avec un champ vide. Clique dedans et tape ton adresse e-mail complète (exemple : <em>tonnom@gmail.com</em>). Ensuite clique sur le bouton bleu pour continuer.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">5</div>
+        <div class="etape-contenu">
+          <h4>📬 Vérifie ton e-mail</h4>
+          <p>Claude va t'envoyer un e-mail avec un lien de confirmation. Ouvre ta boîte mail, cherche un e-mail de <strong>Anthropic</strong> ou <strong>Claude</strong>, ouvre-le et clique sur le lien bleu à l'intérieur. Si tu ne le vois pas, regarde dans le dossier "Spam" ou "Indésirables".</p>
+        </div>
+      </div>
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">6</div>
+        <div class="etape-contenu">
+          <h4>🔒 Crée ton mot de passe</h4>
+          <p>On va te demander de créer un mot de passe. Choisis un mot de passe que tu vas retenir facilement. Il doit avoir au moins 8 caractères. <strong>Note-le quelque part</strong> pour ne pas l'oublier !</p>
+        </div>
+      </div>
+
+      <div class="etape etape-bleu">
+        <div class="etape-num">7</div>
+        <div class="etape-contenu">
+          <h4>🎉 Ton compte est créé !</h4>
+          <p>Félicitations ! Tu arrives maintenant sur l'interface de Claude. Tu n'as plus besoin de créer de compte à nouveau — tu te connectes juste avec ton e-mail et ton mot de passe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-vert">
+      <div class="astuce-icon">🔐</div>
+      <div class="astuce-texte">
+        <strong>Conseil :</strong>
+        Tu peux aussi créer un compte avec ton compte Google (si tu as un compte Gmail). Cherche le bouton "Continuer avec Google" — c'est encore plus rapide et tu n'as pas de mot de passe à créer !
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 : SE CONNECTER -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-numero num-vert">3</div>
+      <div>
+        <div class="section-titre">Se connecter et utiliser l'interface</div>
+        <div class="section-sous-titre">Comment retrouver Claude IA quand tu reviens les prochains jours</div>
+      </div>
+    </div>
+
+    <div class="etapes">
+      <div class="etape etape-vert">
+        <div class="etape-num">1</div>
+        <div class="etape-contenu">
+          <h4>Ouvre ton navigateur et va sur claude.ai</h4>
+          <p>Tape <strong>claude.ai</strong> dans la barre d'adresse de ton navigateur, comme tu l'as fait pour créer ton compte.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">2</div>
+        <div class="etape-contenu">
+          <h4>Clique sur "Se connecter" (ou "Log in")</h4>
+          <p>Entre ton adresse e-mail et ton mot de passe. Clique sur le bouton pour te connecter.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">3</div>
+        <div class="etape-contenu">
+          <h4>Tu es sur la page principale de Claude !</h4>
+          <p>Tu verras une grande zone de texte en bas de l'écran. C'est là que tu vas écrire tes questions ou tes demandes à Claude.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <h3 style="font-size:17px; font-weight:800; margin-bottom:16px; color:#374151;">🗺️ Comprendre l'écran de Claude</h3>
+
+    <div class="ecran">
+      <div class="ecran-barre">
+        <div class="ecran-dot d-rouge"></div>
+        <div class="ecran-dot d-jaune"></div>
+        <div class="ecran-dot d-vert"></div>
+        <div class="ecran-url">claude.ai/chat</div>
+      </div>
+      <div class="ecran-contenu" style="padding: 20px;">
+        <div style="display:flex; gap:16px;">
+          <div style="width:160px; background:#f3f4f6; border-radius:8px; padding:12px; font-size:12px; flex-shrink:0;">
+            <div style="font-weight:800; color:#374151; margin-bottom:8px;">📁 Historique</div>
+            <div style="color:#9ca3af; font-size:11px; margin-bottom:6px;">— Rapport intro —</div>
+            <div style="color:#9ca3af; font-size:11px; margin-bottom:6px;">— Présentation —</div>
+            <div style="color:#9ca3af; font-size:11px;">— Conclusion —</div>
+          </div>
+          <div style="flex:1;">
+            <div style="text-align:center; padding: 20px 0 14px;">
+              <div style="font-size:13px; color:#6b7280; font-style:italic;">Bonjour ! Comment puis-je vous aider aujourd'hui ?</div>
+            </div>
+            <div style="background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:10px 14px; font-size:12px; color:#9ca3af; display:flex; justify-content:space-between; align-items:center;">
+              <span>✏️ Écris ta question ici...</span>
+              <span style="background:#1a56db; color:white; padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700;">Envoyer ↑</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display:flex; gap:10px; align-items:flex-start; font-size:14px;">
+        <span style="font-size:18px; flex-shrink:0;">📁</span>
+        <div><strong>La colonne de gauche</strong> : C'est ton historique. Toutes tes conversations sont sauvegardées ici. Tu peux retrouver une ancienne conversation en cliquant dessus.</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:flex-start; font-size:14px;">
+        <span style="font-size:18px; flex-shrink:0;">💬</span>
+        <div><strong>La zone centrale</strong> : C'est là que Claude te répond. Tu vois les échanges entre toi et Claude comme une conversation.</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:flex-start; font-size:14px;">
+        <span style="font-size:18px; flex-shrink:0;">✏️</span>
+        <div><strong>La zone de saisie en bas</strong> : C'est là que tu tapes ta demande. Après avoir tapé, appuie sur <span class="kbd">Entrée</span> ou clique sur la flèche bleue pour envoyer.</div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-jaune">
+      <div class="astuce-icon">⚠️</div>
+      <div class="astuce-texte">
+        <strong>Limite de la version gratuite :</strong>
+        Avec le compte gratuit, tu peux envoyer un nombre limité de messages par jour. Si Claude te dit que tu as atteint la limite, attends le lendemain — la limite se renouvelle automatiquement. En pratique, c'est largement suffisant pour rédiger ton rapport de stage !
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 : RÉDIGER LES BONNES QUESTIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-numero num-orange">4</div>
+      <div>
+        <div class="section-titre">Comment bien formuler ta demande à Claude</div>
+        <div class="section-sous-titre">Le secret pour obtenir un texte parfait pour ton rapport de stage</div>
+      </div>
+    </div>
+
+    <p style="font-size:15px; margin-bottom:18px;">La qualité du texte que Claude te donne dépend directement de la qualité de ta demande. Plus tu donnes de détails, meilleure sera la réponse !</p>
+
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:12px; color:#374151;">❌ Mauvaise façon de demander :</h3>
+    <div class="zone-texte">
+      "Écris mon rapport de stage"
+    </div>
+    <p style="font-size:13px; color:var(--rouge); font-weight:600; margin-bottom:18px;">❌ Trop vague → Claude ne sait pas ce que tu as fait, où tu as stagié, etc.</p>
+
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:12px; color:#374151;">✅ Bonne façon de demander :</h3>
+    <div class="zone-texte">
+      "Rédige l'<strong>introduction</strong> d'un rapport de stage en comptabilité. J'ai effectué mon stage de <strong>2 mois</strong> dans un <strong>cabinet comptable</strong> à [ville]. J'ai appris à <strong>saisir les factures, classer les documents et préparer les déclarations de TVA</strong>. Le rapport doit être <strong>professionnel et formel</strong>. Je suis étudiant(e) en <strong>BTS Comptabilité</strong>."
+    </div>
+    <p style="font-size:13px; color:var(--vert); font-weight:600; margin-bottom:18px;">✅ Parfait ! Claude a toutes les informations pour écrire un texte personnalisé.</p>
+
+    <hr class="diviseur">
+
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">🧩 Les 4 éléments à toujours inclure dans ta demande :</h3>
+
+    <div class="etapes">
+      <div class="etape etape-orange">
+        <div class="etape-num">1</div>
+        <div class="etape-contenu">
+          <h4>🎯 Ce que tu veux (la partie du rapport)</h4>
+          <p>Dis à Claude exactement quelle partie tu veux rédiger : <em>"l'introduction", "la présentation de l'entreprise", "mes missions", "la conclusion"</em>, etc.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-orange">
+        <div class="etape-num">2</div>
+        <div class="etape-contenu">
+          <h4>🏢 Les informations sur ton stage</h4>
+          <p>Donne les détails importants : <em>le type d'entreprise (cabinet comptable, entreprise industrielle, banque…), la ville, la durée du stage, ton niveau d'études.</em></p>
+        </div>
+      </div>
+
+      <div class="etape etape-orange">
+        <div class="etape-num">3</div>
+        <div class="etape-contenu">
+          <h4>📋 Ce que tu as appris ou fait</h4>
+          <p>Mentionne tes tâches et activités principales : <em>"j'ai saisi des factures, classé des documents, participé aux bilans, préparé des déclarations fiscales"</em>, etc.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-orange">
+        <div class="etape-num">4</div>
+        <div class="etape-contenu">
+          <h4>✍️ Le style souhaité</h4>
+          <p>Précise le style : <em>"formel et professionnel", "simple et clair", "environ 200 mots"</em>. Pour un rapport de stage, c'est toujours <strong>formel et professionnel</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-bleu">
+      <div class="astuce-icon">💡</div>
+      <div class="astuce-texte">
+        <strong>Astuce : tu peux demander des modifications !</strong>
+        Si le texte ne te convient pas complètement, tu peux dire à Claude : <em>"C'est bien, mais peux-tu le raccourcir ?"</em> ou <em>"Peux-tu le rendre plus formel ?"</em> ou encore <em>"Remplace [mot] par [autre mot]"</em>. Claude va modifier le texte selon tes demandes !
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 : COPIER-COLLER DANS WORD -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-numero num-vert">5</div>
+      <div>
+        <div class="section-titre">Copier le texte et le coller dans Word</div>
+        <div class="section-sous-titre">Comment transférer le texte de Claude vers ton fichier Word facilement</div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-vert">
+      <div class="astuce-icon">ℹ️</div>
+      <div class="astuce-texte">
+        <strong>Tu connais déjà le principe :</strong>
+        C'est exactement comme avec ChatGPT. Claude te donne un texte, tu le sélectionnes, tu le copies, et tu le colles dans ton fichier Word.
+      </div>
+    </div>
+
+    <div class="etapes">
+      <div class="etape etape-vert">
+        <div class="etape-num">1</div>
+        <div class="etape-contenu">
+          <h4>Attends que Claude finisse d'écrire</h4>
+          <p>Claude écrit le texte progressivement. Attends que le texte soit entièrement affiché avant de le copier. Tu verras quand il a terminé : le texte ne bouge plus et les boutons réapparaissent en bas.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">2</div>
+        <div class="etape-contenu">
+          <h4>🖱️ Sélectionne le texte de Claude</h4>
+          <p>Clique au début du texte de Claude, maintiens le bouton de la souris enfoncé, et fais glisser jusqu'à la fin du texte. Le texte sélectionné apparaît en bleu/surligné. Tu peux aussi utiliser <span class="kbd">Ctrl</span> + <span class="kbd">A</span> si tu veux tout sélectionner.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">3</div>
+        <div class="etape-contenu">
+          <h4>📋 Copie le texte</h4>
+          <p>Appuie en même temps sur les touches <span class="kbd">Ctrl</span> + <span class="kbd">C</span> de ton clavier. Rien ne semble se passer, mais le texte est maintenant dans la "mémoire" de ton ordinateur (le presse-papier).</p>
+          <p style="margin-top:6px; color:#6b7280; font-size:13px;">Ou clique avec le bouton droit de la souris sur le texte sélectionné → clique sur "Copier".</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">4</div>
+        <div class="etape-contenu">
+          <h4>📄 Ouvre ton fichier Word</h4>
+          <p>Ouvre ton fichier Word de rapport de stage. Si tu ne l'as pas encore créé, ouvre Microsoft Word et crée un nouveau document (Fichier → Nouveau → Document vierge).</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">5</div>
+        <div class="etape-contenu">
+          <h4>📌 Clique à l'endroit où tu veux coller le texte</h4>
+          <p>Dans ton fichier Word, clique à l'endroit exact où tu veux que le texte apparaisse. Tu verras le curseur (le trait qui clignote) se positionner à cet endroit.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">6</div>
+        <div class="etape-contenu">
+          <h4>📋 Colle le texte dans Word</h4>
+          <p>Appuie en même temps sur les touches <span class="kbd">Ctrl</span> + <span class="kbd">V</span>. Le texte de Claude apparaît dans ton document Word !</p>
+          <p style="margin-top:6px; color:#6b7280; font-size:13px;">Ou clique avec le bouton droit → "Coller".</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">7</div>
+        <div class="etape-contenu">
+          <h4>✍️ Relis et modifie si nécessaire</h4>
+          <p>Lis le texte collé. Modifie les informations personnelles qui ne seraient pas correctes (ton prénom, le nom de l'entreprise, les dates, etc.). Ajuste la mise en forme si besoin.</p>
+        </div>
+      </div>
+
+      <div class="etape etape-vert">
+        <div class="etape-num">8</div>
+        <div class="etape-contenu">
+          <h4>💾 Sauvegarde ton fichier Word !</h4>
+          <p>Très important ! Appuie sur <span class="kbd">Ctrl</span> + <span class="kbd">S</span> pour sauvegarder ton travail. Fais ça régulièrement pour ne pas perdre ton travail.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:14px; color:#374151;">🎯 Résumé rapide des raccourcis clavier :</h3>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div style="background:var(--gris); border-radius:10px; padding:12px; font-size:14px; text-align:center;">
+        <div style="font-size:20px; margin-bottom:4px;">📋</div>
+        <div><span class="kbd">Ctrl</span> + <span class="kbd">C</span></div>
+        <div style="color:#6b7280; margin-top:4px; font-size:13px;">Copier</div>
+      </div>
+      <div style="background:var(--gris); border-radius:10px; padding:12px; font-size:14px; text-align:center;">
+        <div style="font-size:20px; margin-bottom:4px;">📌</div>
+        <div><span class="kbd">Ctrl</span> + <span class="kbd">V</span></div>
+        <div style="color:#6b7280; margin-top:4px; font-size:13px;">Coller</div>
+      </div>
+      <div style="background:var(--gris); border-radius:10px; padding:12px; font-size:14px; text-align:center;">
+        <div style="font-size:20px; margin-bottom:4px;">💾</div>
+        <div><span class="kbd">Ctrl</span> + <span class="kbd">S</span></div>
+        <div style="color:#6b7280; margin-top:4px; font-size:13px;">Sauvegarder</div>
+      </div>
+      <div style="background:var(--gris); border-radius:10px; padding:12px; font-size:14px; text-align:center;">
+        <div style="font-size:20px; margin-bottom:4px;">↩️</div>
+        <div><span class="kbd">Ctrl</span> + <span class="kbd">Z</span></div>
+        <div style="color:#6b7280; margin-top:4px; font-size:13px;">Annuler une action</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 : EXEMPLES DE PROMPTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-numero num-orange">6</div>
+      <div>
+        <div class="section-titre">Exemples de demandes prêtes à utiliser</div>
+        <div class="section-sous-titre">Copie ces textes, complète les parties entre crochets [ ] et envoie à Claude</div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-jaune">
+      <div class="astuce-icon">📌</div>
+      <div class="astuce-texte">
+        <strong>Comment utiliser ces exemples :</strong>
+        Copie le texte du cadre noir, colle-le dans Claude, et remplace les parties entre <strong>[ ]</strong> par tes vraies informations. Par exemple, remplace <strong>[2 mois]</strong> par la vraie durée de ton stage.
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:15px; font-weight:800; color:#374151; margin-bottom:8px;">📄 Pour l'introduction du rapport :</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Demande à copier dans Claude :</div>
+        <div class="prompt-texte">
+          Rédige l'introduction d'un rapport de stage en comptabilité, d'environ <em>[150-200 mots]</em>, rédigée de façon professionnelle et formelle. J'ai effectué mon stage de <em>[durée : ex. 2 mois]</em> dans <em>[type d'entreprise : ex. un cabinet comptable / une entreprise de BTP / une banque]</em> situé(e) à <em>[ville]</em>. Cette introduction doit présenter brièvement le contexte du stage, les raisons de mon choix et annoncer le plan du rapport (présentation de l'entreprise, missions effectuées, bilan personnel).
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:15px; font-weight:800; color:#374151; margin-bottom:8px;">🏢 Pour la présentation de l'entreprise :</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Demande à copier dans Claude :</div>
+        <div class="prompt-texte">
+          Rédige la partie "Présentation de l'entreprise" pour un rapport de stage en comptabilité. L'entreprise s'appelle <em>[nom de l'entreprise]</em>. C'est <em>[type : un cabinet comptable / une PME / une grande entreprise]</em> spécialisé(e) dans <em>[secteur d'activité]</em>. Elle est située à <em>[ville]</em>. Elle emploie environ <em>[nombre]</em> personnes. Le texte doit être formel, d'environ <em>[200 mots]</em>, et décrire l'organisation générale et les activités principales.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:15px; font-weight:800; color:#374151; margin-bottom:8px;">📋 Pour la description de tes missions :</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Demande à copier dans Claude :</div>
+        <div class="prompt-texte">
+          Rédige la partie "Missions effectuées durant mon stage" pour un rapport de stage en comptabilité. Mes tâches principales étaient : <em>[liste tes tâches, ex. : saisie des factures fournisseurs, classement des documents comptables, préparation des déclarations de TVA, rapprochements bancaires, aide à l'établissement des bilans]</em>. Rédige ce texte de façon professionnelle, structurée par sous-parties, d'environ <em>[300-400 mots]</em>, en expliquant l'utilité de chaque mission.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:15px; font-weight:800; color:#374151; margin-bottom:8px;">💭 Pour le bilan personnel / conclusion :</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Demande à copier dans Claude :</div>
+        <div class="prompt-texte">
+          Rédige la conclusion et le bilan personnel d'un rapport de stage en comptabilité. Ce stage de <em>[durée]</em> m'a permis de : <em>[ce que tu as appris : ex. découvrir le monde professionnel, mettre en pratique mes cours de comptabilité, maîtriser les logiciels comptables, comprendre le fonctionnement d'un cabinet]</em>. Mentionne aussi les difficultés rencontrées et comment tu les as surmontées. Le ton doit être réflexif, personnel mais formel, environ <em>[200-250 mots]</em>.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-size:15px; font-weight:800; color:#374151; margin-bottom:8px;">📊 Pour expliquer un concept comptable dans le rapport :</div>
+      <div class="prompt-box">
+        <div class="prompt-label">Demande à copier dans Claude :</div>
+        <div class="prompt-texte">
+          Explique brièvement, de façon simple et professionnelle, ce qu'est <em>[concept, ex. : la déclaration de TVA / le rapprochement bancaire / la saisie comptable / le plan comptable général]</em>. Le texte doit être intégré dans un rapport de stage et faire environ <em>[100 mots]</em>. Il faut expliquer en quoi cela consiste et pourquoi c'est important.
+        </div>
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <h3 style="font-size:16px; font-weight:800; margin-bottom:14px; color:#374151;">🛠️ Demandes utiles pour améliorer le texte :</h3>
+
+    <table class="tableau-prompts">
+      <thead>
+        <tr>
+          <th>Situation</th>
+          <th>Ce que tu dis à Claude</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Le texte est trop long</td>
+          <td>"Peux-tu raccourcir ce texte à environ [100] mots ?"</td>
+        </tr>
+        <tr>
+          <td>Le texte est trop court</td>
+          <td>"Peux-tu développer davantage et atteindre environ [300] mots ?"</td>
+        </tr>
+        <tr>
+          <td>Le style n'est pas assez formel</td>
+          <td>"Rends ce texte plus formel et professionnel."</td>
+        </tr>
+        <tr>
+          <td>Tu veux ajouter une information</td>
+          <td>"Ajoute que [information] dans le deuxième paragraphe."</td>
+        </tr>
+        <tr>
+          <td>Tu veux changer une partie</td>
+          <td>"Remplace la partie sur [sujet] par quelque chose sur [autre sujet]."</td>
+        </tr>
+        <tr>
+          <td>Tu veux une autre version</td>
+          <td>"Peux-tu me proposer une version différente de ce texte ?"</td>
+        </tr>
+        <tr>
+          <td>Tu veux corriger des fautes</td>
+          <td>"Peux-tu corriger ce texte que j'ai écrit et améliorer le style ?" puis colle ton texte.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CHECKLIST FINALE -->
+  <div class="section" style="background: linear-gradient(135deg, #f0fdf4, #e8f5e9);">
+    <div class="section-header">
+      <div class="section-numero num-vert">✓</div>
+      <div>
+        <div class="section-titre">Checklist — Tout est prêt ?</div>
+        <div class="section-sous-titre">Vérifie que tu as bien fait toutes les étapes</div>
+      </div>
+    </div>
+
+    <ul class="checklist">
+      <li>
+        <div class="check-box">⬜</div>
+        J'ai créé mon compte sur claude.ai avec mon adresse e-mail
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        J'ai confirmé mon compte en cliquant sur le lien dans mon e-mail
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        Je sais me connecter sur claude.ai avec mon e-mail et mot de passe
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        Je sais taper une demande dans la zone de texte en bas de l'écran
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        Je donne toujours les détails nécessaires à Claude dans mes demandes
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        J'ai donné mon canevas officiel à Claude avant de commencer à rédiger
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        J'ai partagé mon introduction (ou mon brouillon) pour que Claude s'en inspire
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        J'ai donné mes notes de stage, cours et infos sur l'entreprise à Claude
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        Je sais copier (<span class="kbd" style="font-size:12px;">Ctrl+C</span>) le texte de Claude et le coller (<span class="kbd" style="font-size:12px;">Ctrl+V</span>) dans Word
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        Je relis et personnalise toujours le texte avant de le remettre
+      </li>
+      <li>
+        <div class="check-box">⬜</div>
+        Je sauvegarde (<span class="kbd" style="font-size:12px;">Ctrl+S</span>) mon fichier Word régulièrement
+      </li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7 : MÉTHODE PRO - DONNER SES DOCUMENTS -->
+  <div class="section" style="border: 3px solid var(--jaune); background: linear-gradient(135deg, #fffbeb, #fff);">
+    <div class="section-header">
+      <div class="section-numero" style="background: linear-gradient(135deg, var(--jaune), #f59e0b); color: #1f2937; width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; flex-shrink:0;">🌟</div>
+      <div>
+        <div class="section-titre">La méthode PRO : donne ton canevas et tes documents à Claude</div>
+        <div class="section-sous-titre">C'est comme ça que tu obtiens un rapport VRAIMENT personnalisé — et pas un texte générique</div>
+      </div>
+    </div>
+
+    <div class="astuce astuce-jaune">
+      <div class="astuce-icon">🎯</div>
+      <div class="astuce-texte">
+        <strong>Pourquoi c'est important ?</strong>
+        Beaucoup de gens donnent très peu d'informations à Claude et obtiennent un texte trop général. La vraie méthode, c'est de donner à Claude <strong>tout ce que tu as déjà</strong> : ton canevas, ton introduction, tes notes, tes cours... Claude va alors s'en inspirer pour produire un texte qui te ressemble vraiment et qui respecte le format attendu.
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <!-- ÉTAPE A : LE CANEVAS -->
+    <h3 style="font-size:17px; font-weight:900; color:#374151; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+      <span style="background:#1a56db; color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">A</span>
+      Commence TOUJOURS par donner ton canevas à Claude
+    </h3>
+
+    <p style="font-size:14px; color:#374151; margin-bottom:14px; line-height:1.7;">
+      Le <strong>canevas</strong> (ou plan du rapport), c'est la structure officielle que ton école ou ton maître de stage t'a donnée. C'est le document qui dit : "ton rapport doit contenir telle partie, telle partie...". <strong>C'est la première chose à donner à Claude !</strong>
+    </p>
+
+    <div class="astuce astuce-bleu">
+      <div class="astuce-icon">📋</div>
+      <div class="astuce-texte">
+        <strong>Comment faire :</strong>
+        Ouvre ton canevas (fichier Word ou PDF), sélectionne tout le texte (<span class="kbd">Ctrl+A</span> puis <span class="kbd">Ctrl+C</span>), puis colle-le dans Claude avec la demande ci-dessous.
+      </div>
+    </div>
+
+    <div style="font-size:14px; font-weight:700; color:#374151; margin:14px 0 8px;">✍️ Exemple de demande pour transmettre ton canevas :</div>
+    <div class="prompt-box">
+      <div class="prompt-label">Copie dans Claude :</div>
+      <div class="prompt-texte">
+        Voici le canevas officiel de mon rapport de stage. Je veux que tu le lises attentivement et que tu mémorises bien la structure, les titres des parties et ce qui est attendu dans chaque section. Tu devras t'y référer pour tout ce qu'on va écrire ensemble.
+        <br><br>
+        <em>[COLLE ICI TON CANEVAS]</em>
+        <br><br>
+        Est-ce que tu as bien compris la structure de mon rapport ?
+      </div>
+    </div>
+
+    <div class="astuce astuce-vert">
+      <div class="astuce-icon">✅</div>
+      <div class="astuce-texte">
+        <strong>Ce que Claude va faire :</strong>
+        Claude va lire ton canevas et confirmer qu'il l'a compris. À partir de ce moment, il va rédiger chaque partie en respectant exactement ta structure officielle. C'est beaucoup mieux qu'un rapport inventé de zéro !
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <!-- ÉTAPE B : L'INTRODUCTION EXISTANTE -->
+    <h3 style="font-size:17px; font-weight:900; color:#374151; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+      <span style="background:#0d9f6e; color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">B</span>
+      Montre à Claude ce que tu as déjà écrit (introduction, brouillon...)
+    </h3>
+
+    <p style="font-size:14px; color:#374151; margin-bottom:14px; line-height:1.7;">
+      Si tu as déjà écrit quelques phrases ou même une introduction — même si elle est imparfaite —, donne-la à Claude. Il va <strong>s'en inspirer</strong> pour garder ton style, tes idées, et compléter ou améliorer ce que tu as commencé.
+    </p>
+
+    <div style="font-size:14px; font-weight:700; color:#374151; margin:14px 0 8px;">✍️ Exemple de demande avec ton introduction existante :</div>
+    <div class="prompt-box">
+      <div class="prompt-label">Copie dans Claude :</div>
+      <div class="prompt-texte">
+        Voici l'introduction que j'ai commencé à écrire pour mon rapport de stage. Elle n'est pas parfaite mais je veux que tu t'en inspires : tu dois garder mes idées, mon style et ma façon d'écrire. Améliore-la, corrige les fautes, et complète-la pour qu'elle fasse environ 200 mots. Ne réécris pas tout complètement, reste proche de ce que j'ai dit.
+        <br><br>
+        <em>[COLLE ICI TON INTRODUCTION]</em>
+      </div>
+    </div>
+
+    <div class="astuce astuce-vert">
+      <div class="astuce-icon">💡</div>
+      <div class="astuce-texte">
+        <strong>Pourquoi c'est la meilleure méthode :</strong>
+        Le texte final ressemble à TON écriture, pas à celle d'une machine. Ton professeur ne remarquera pas que tu as utilisé une IA, parce que le style reste le tien. C'est toi l'auteur, Claude est juste ton assistant !
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <!-- ÉTAPE C : LES NOTES ET COURS -->
+    <h3 style="font-size:17px; font-weight:900; color:#374151; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+      <span style="background:#ff6b35; color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">C</span>
+      Partage tes notes de stage, cours et documents de référence
+    </h3>
+
+    <p style="font-size:14px; color:#374151; margin-bottom:14px; line-height:1.7;">
+      Tout ce que tu as collecté pendant ton stage est précieux ! Tes <strong>notes manuscrites</strong>, tes <strong>cours de comptabilité</strong>, les <strong>documents internes de l'entreprise</strong> (si tu as le droit de les utiliser), tout ça peut être donné à Claude pour enrichir ton rapport.
+    </p>
+
+    <!-- TABLEAU TYPES DE DOCUMENTS -->
+    <table class="tableau-prompts">
+      <thead>
+        <tr>
+          <th>📁 Type de document</th>
+          <th>Comment le donner à Claude</th>
+          <th>Ce que Claude en fera</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>🗒️ Tes notes manuscrites</strong><br><span style="font-size:12px; color:#6b7280;">Ce que tu as noté sur papier pendant le stage</span></td>
+          <td>Tape ou recopie le contenu de tes notes dans le message Claude</td>
+          <td>Il transforme tes notes brutes en texte rédigé et professionnel</td>
+        </tr>
+        <tr>
+          <td><strong>📚 Tes cours de comptabilité</strong><br><span style="font-size:12px; color:#6b7280;">Définitions, notions vues en classe</span></td>
+          <td>Copie-colle les définitions ou résumés importants</td>
+          <td>Il les intègre dans les bonnes parties du rapport avec les bons termes</td>
+        </tr>
+        <tr>
+          <td><strong>📊 Infos sur l'entreprise</strong><br><span style="font-size:12px; color:#6b7280;">Site internet, plaquette, organigramme...</span></td>
+          <td>Copie le texte du site web de l'entreprise ou tape les infos clés</td>
+          <td>Il rédige la présentation de l'entreprise avec ces vraies informations</td>
+        </tr>
+        <tr>
+          <td><strong>📝 Ton journal de bord</strong><br><span style="font-size:12px; color:#6b7280;">Les activités que tu notais chaque jour</span></td>
+          <td>Copie-colle tes activités journalières</td>
+          <td>Il structure tes activités en missions cohérentes et bien rédigées</td>
+        </tr>
+        <tr>
+          <td><strong>📋 Le canevas/plan officiel</strong><br><span style="font-size:12px; color:#6b7280;">Le document donné par ton école</span></td>
+          <td>Copie-colle tout le canevas en premier</td>
+          <td>Il suit exactement la structure demandée par ton école</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="font-size:14px; font-weight:700; color:#374151; margin:18px 0 8px;">✍️ Exemple de demande avec tes notes de stage :</div>
+    <div class="prompt-box">
+      <div class="prompt-label">Copie dans Claude :</div>
+      <div class="prompt-texte">
+        Voici mes notes personnelles prises pendant mon stage en comptabilité. Ce sont des notes brutes, pas du tout rédigées. Je veux que tu t'en inspires pour rédiger la partie "Missions effectuées" de mon rapport de stage. Le texte doit être formel, professionnel, environ 350 mots, et structuré en sous-parties. Utilise uniquement les informations que je te donne — n'invente rien.
+        <br><br>
+        <em>[COLLE ICI TES NOTES]</em>
+        <br><br>
+        Exemples de mes notes :<br>
+        <em>— Semaine 1 : J'ai trié les factures fournisseurs et les ai classées par date<br>
+        — Semaine 2 : Appris à saisir les factures dans le logiciel SAGE<br>
+        — Semaine 3 : Préparation de la déclaration de TVA avec le comptable<br>
+        — etc.</em>
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <!-- MÉTHODE SECTION PAR SECTION -->
+    <h3 style="font-size:17px; font-weight:900; color:#374151; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+      <span style="background:#7c3aed; color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;">D</span>
+      La bonne méthode : rédige ton rapport section par section
+    </h3>
+
+    <p style="font-size:14px; color:#374151; margin-bottom:16px; line-height:1.7;">
+      Ne demande jamais à Claude d'écrire tout le rapport en une seule fois. Travaille <strong>partie par partie</strong>, dans l'ordre du canevas. Voici la méthode idéale, étape par étape :
+    </p>
+
+    <div style="display:flex; flex-direction:column; gap:0;">
+
+      <div style="display:flex; gap:0; align-items:stretch;">
+        <div style="width:4px; background:linear-gradient(180deg, #1a56db, #0d9f6e); border-radius:4px; flex-shrink:0; margin-right:16px;"></div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:14px; padding-bottom:8px;">
+
+          <div style="background:#f8faff; border:1px solid #c7d7fe; border-radius:12px; padding:14px 16px;">
+            <div style="font-weight:900; color:#1a56db; font-size:14px; margin-bottom:4px;">① D'abord : envoie ton canevas</div>
+            <div style="font-size:13px; color:#374151;">"Voici mon canevas officiel. Mémorise la structure." → colle le canevas → attends la confirmation de Claude.</div>
+          </div>
+
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:14px 16px;">
+            <div style="font-weight:900; color:#0d9f6e; font-size:14px; margin-bottom:4px;">② Ensuite : donne les infos sur l'entreprise</div>
+            <div style="font-size:13px; color:#374151;">"Voici les informations sur l'entreprise où j'ai stagié." → colle les infos → demande la rédaction de la présentation de l'entreprise.</div>
+          </div>
+
+          <div style="background:#fff7ed; border:1px solid #fdba74; border-radius:12px; padding:14px 16px;">
+            <div style="font-weight:900; color:#c2410c; font-size:14px; margin-bottom:4px;">③ Puis : envoie tes notes de stage pour les missions</div>
+            <div style="font-size:13px; color:#374151;">"Voici mes notes. Rédige la partie missions." → colle tes notes → récupère le texte rédigé → copie dans Word.</div>
+          </div>
+
+          <div style="background:#faf5ff; border:1px solid #d8b4fe; border-radius:12px; padding:14px 16px;">
+            <div style="font-weight:900; color:#7c3aed; font-size:14px; margin-bottom:4px;">④ Après : la conclusion et le bilan personnel</div>
+            <div style="font-size:13px; color:#374151;">"Voici ce que j'ai appris et ressenti pendant mon stage." → explique en tes mots → demande à Claude de rédiger la conclusion.</div>
+          </div>
+
+          <div style="background:#fff1f2; border:1px solid #fca5a5; border-radius:12px; padding:14px 16px;">
+            <div style="font-weight:900; color:#be123c; font-size:14px; margin-bottom:4px;">⑤ Enfin : la relecture globale</div>
+            <div style="font-size:13px; color:#374151;">Copie tout ton rapport dans Claude et demande : "Vérifie la cohérence, les fautes et dis-moi si quelque chose ne correspond pas au canevas."</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <!-- EXEMPLE COMPLET DU BON WORKFLOW -->
+    <h3 style="font-size:16px; font-weight:900; color:#374151; margin-bottom:14px;">🔁 Exemple d'une vraie session de travail avec Claude :</h3>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="background:#1a56db; color:white; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800; flex-shrink:0; white-space:nowrap;">TOI →</div>
+        <div class="zone-texte" style="margin:0; flex:1;">"Voici le canevas de mon rapport de stage : [colle le canevas]. As-tu bien compris la structure ?"</div>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="background:#0d9f6e; color:white; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800; flex-shrink:0; white-space:nowrap;">CLAUDE →</div>
+        <div class="reponse-box" style="margin:0; flex:1;">"Oui, j'ai bien compris. Ton rapport comporte 4 parties : 1. Introduction, 2. Présentation de l'entreprise, 3. Missions effectuées, 4. Bilan. Dis-moi par quelle partie tu veux commencer."</div>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="background:#1a56db; color:white; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800; flex-shrink:0; white-space:nowrap;">TOI →</div>
+        <div class="zone-texte" style="margin:0; flex:1;">"Voici mon début d'introduction que j'ai écrit : [colle ton introduction]. Améliore-la sans changer mes idées, et respecte le canevas."</div>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="background:#0d9f6e; color:white; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800; flex-shrink:0; white-space:nowrap;">CLAUDE →</div>
+        <div class="reponse-box" style="margin:0; flex:1;">"Voici l'introduction améliorée, basée sur tes idées : [texte rédigé]. Est-ce que ça correspond à ce que tu voulais ?"</div>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="background:#1a56db; color:white; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800; flex-shrink:0; white-space:nowrap;">TOI →</div>
+        <div class="zone-texte" style="margin:0; flex:1;">"C'est bien ! Maintenant, voici les informations sur l'entreprise : [colle les infos]. Rédige la partie 'Présentation de l'entreprise'."</div>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div style="background:#0d9f6e; color:white; padding:6px 12px; border-radius:8px; font-size:13px; font-weight:800; flex-shrink:0; white-space:nowrap;">CLAUDE →</div>
+        <div class="reponse-box" style="margin:0; flex:1;">"Voici la présentation rédigée en utilisant tes informations : [texte]..."</div>
+      </div>
+
+      <div style="text-align:center; font-size:13px; color:#6b7280; font-style:italic; padding:8px;">
+        → Et ainsi de suite pour chaque partie du rapport !
+      </div>
+    </div>
+
+    <div class="astuce astuce-rouge">
+      <div class="astuce-icon">🚫</div>
+      <div class="astuce-texte">
+        <strong>Ce qu'il ne faut jamais faire :</strong>
+        Ne dis jamais à Claude "écris mon rapport de stage en entier" sans lui donner d'informations. Tu obtiendras un texte complètement inventé, avec de fausses informations sur une entreprise qui n'existe pas. Donne toujours tes vraies informations !
+      </div>
+    </div>
+
+    <hr class="diviseur">
+
+    <!-- RÉSUMÉ EN BULLET POINTS -->
+    <h3 style="font-size:16px; font-weight:900; color:#374151; margin-bottom:14px;">📌 Récapitulatif : ce que tu dois donner à Claude (dans l'ordre) :</h3>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; gap:12px; align-items:center; background:var(--bleu-clair); border-radius:10px; padding:12px 16px;">
+        <span style="font-size:22px;">1️⃣</span>
+        <div>
+          <div style="font-weight:800; font-size:15px; color:#1e3a8a;">Le canevas officiel</div>
+          <div style="font-size:13px; color:#374151;">La structure que ton école t'a donnée — c'est la base de tout !</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; background:var(--vert-clair); border-radius:10px; padding:12px 16px;">
+        <span style="font-size:22px;">2️⃣</span>
+        <div>
+          <div style="font-weight:800; font-size:15px; color:#065f46;">Ce que tu as déjà écrit (ton introduction, tes brouillons)</div>
+          <div style="font-size:13px; color:#374151;">Même imparfait, Claude s'en inspire pour garder ton style personnel</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; background:var(--orange-clair); border-radius:10px; padding:12px 16px;">
+        <span style="font-size:22px;">3️⃣</span>
+        <div>
+          <div style="font-weight:800; font-size:15px; color:#9a3412;">Tes notes de stage et ton journal de bord</div>
+          <div style="font-size:13px; color:#374151;">Tout ce que tu as noté pendant ton stage — même des notes courtes !</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; background:#faf5ff; border:1px solid #d8b4fe; border-radius:10px; padding:12px 16px;">
+        <span style="font-size:22px;">4️⃣</span>
+        <div>
+          <div style="font-weight:800; font-size:15px; color:#6b21a8;">Tes cours et définitions comptables</div>
+          <div style="font-size:13px; color:#374151;">Pour que Claude utilise les bons termes techniques de ta formation</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center; background:var(--gris); border-radius:10px; padding:12px 16px;">
+        <span style="font-size:22px;">5️⃣</span>
+        <div>
+          <div style="font-weight:800; font-size:15px; color:#374151;">Les informations sur l'entreprise</div>
+          <div style="font-size:13px; color:#374151;">Nom, secteur, ville, effectif, services — tout ce que tu sais sur ton entreprise de stage</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RAPPEL IMPORTANT -->
+  <div class="section" style="background:var(--rouge-clair); border:2px solid #fca5a5;">
+    <div style="display:flex; gap:14px; align-items:flex-start;">
+      <div style="font-size:32px;">⚠️</div>
+      <div>
+        <h3 style="font-size:17px; font-weight:900; color:#7f1d1d; margin-bottom:10px;">Rappel important : Claude est un assistant, pas un auteur !</h3>
+        <p style="font-size:14px; color:#991b1b; line-height:1.7;">
+          Claude t'aide à rédiger, mais <strong>le rapport de stage doit rester le tien</strong>. Tu dois :
+        </p>
+        <ul style="margin-top:8px; padding-left:20px; font-size:14px; color:#991b1b; display:flex; flex-direction:column; gap:5px; list-style:disc;">
+          <li>Toujours relire et vérifier ce que Claude écrit</li>
+          <li>Corriger les informations qui ne correspondent pas à ta réalité</li>
+          <li>Ajouter tes propres expériences et ressentis personnels</li>
+          <li>Ne jamais remettre un texte sans l'avoir lu et personnalisé</li>
+        </ul>
+        <p style="font-size:14px; color:#991b1b; margin-top:8px; font-weight:700;">
+          Pense à Claude comme à quelqu'un qui t'aide à écrire, pas qui écrit à ta place !
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p style="font-weight:700; margin-bottom:4px;">Guide Claude IA · Created by KONFE</p>
+  <p>Bonne rédaction et bonne chance pour ton stage ! 🎓</p>
+</div>
+
+</body>
+</html>
